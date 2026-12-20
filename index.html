@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOPUPIN - Top Up Game</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#0c1424;
+  color:white;
+}
+header{
+  text-align:center;
+  padding:30px 15px;
+  background:#17263c;
+}
+header h1{
+  color:#36e6a5;
+  font-size:35px;
+  margin:0;
+}
+header p{color:#bdc9d8}
+.container{
+  max-width:480px;
+  margin:25px auto;
+  padding:15px;
+}
+.card{
+  background:#1a2940;
+  padding:22px;
+  border-radius:16px;
+}
+h2{margin-top:0}
+label{
+  display:block;
+  margin-top:17px;
+  margin-bottom:8px;
+}
+input,select{
+  width:100%;
+  padding:14px;
+  border:0;
+  border-radius:9px;
+  font-size:15px;
+}
+button{
+  width:100%;
+  padding:15px;
+  margin-top:25px;
+  border:0;
+  border-radius:9px;
+  background:#36e6a5;
+  color:#102033;
+  font-size:16px;
+  font-weight:bold;
+}
+footer{
+  text-align:center;
+  color:#9aabc0;
+  padding:25px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>TOPUPIN</h1>
+<p>Top Up Game Mudah dan Praktis!</p>
+</header>
+
+<div class="container">
+<div class="card">
+<h2>Pesan Sekarang</h2>
+<p>Silakan pilih produk yang kamu inginkan.</p>
+
+<label>Pilih Game</label>
+<select id="game">
+<option>Mobile Legends</option>
+<option>Free Fire</option>
+<option>PUBG Mobile</option>
+<option>Roblox</option>
+<option>Honor of Kings</option>
+</select>
+
+<label>User ID</label>
+<input id="uid" placeholder="Masukkan User ID">
+
+<label>Server ID (jika ada)</label>
+<input id="server" placeholder="Masukkan Server ID">
+
+<label>Pilih Nominal</label>
+<select id="nominal">
+<option>50 Diamonds</option>
+<option>100 Diamonds</option>
+<option>150 Diamonds</option>
+<option>250 Diamonds</option>
+<option>500 Diamonds</option>
+</select>
+
+<button onclick="pesan()">PESAN VIA WHATSAPP</button>
+
+</div>
+</div>
+
+<footer>
+TOPUPIN © 2026
+<p>Terima kasih telah mengunjungi TOPUPIN!</p>
+</footer>
+
+<script>
+function pesan(){
+const game=document.getElementById('game').value;
+const uid=document.getElementById('uid').value.trim();
+const server=document.getElementById('server').value.trim();
+const nominal=document.getElementById('nominal').value;
+
+if(!uid){
+alert('User ID harus diisi!');
+return;
+}
+
+const nomor='62GANTI_NOMOR_WA';
+
+const pesan=
+`Halo TOPUPIN!
+Saya ingin bertanya tentang pesanan:
+Game: ${game}
+User ID: ${uid}
+Server: ${server || '-'}
+Nominal: ${nominal}
+
+Mohon informasi harga dan ketersediaan.`;
+
+window.open('https://wa.me/'+nomor+'?text='+encodeURIComponent(pesan),'_blank');
+}
+</script>
+
+</body>
+</html>
