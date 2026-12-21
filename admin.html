@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin TOPUPIN</title>
+<style>
+body{margin:0;background:#090914;color:white;font-family:Arial,sans-serif;padding:20px}
+h1{color:#a78bfa}
+.card{background:#19172c;padding:18px;border-radius:12px;margin:15px 0}
+.stat{font-size:28px;font-weight:bold;color:#c4b5fd}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{padding:10px;border-bottom:1px solid #393452;text-align:left}
+button{background:#7545dc;color:white;border:0;padding:12px;border-radius:8px}
+a{color:#c4b5fd}
+</style>
+</head>
+<body>
+<h1>🎮 TOPUPIN ADMIN</h1>
+<p>Dashboard Pemilik Toko</p>
+
+<div class="card">
+Pesanan Tercatat
+<div class="stat" id="jumlah">0</div>
+</div>
+
+<div class="card">
+<h3>Daftar Pesanan</h3>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>Game</th><th>Nominal</th><th>Status</th></tr></thead>
+<tbody id="daftar"></tbody>
+</table>
+</div>
+<p id="kosong">Belum ada pesanan tersimpan.</p>
+</div>
+
+<button onclick="hapus()">Hapus Data Demo</button>
+<p><a href="index.html">← Kembali ke toko TOPUPIN</a></p>
+
+<script>
+const pesanan=JSON.parse(localStorage.getItem("topupin_orders")||"[]");
+document.getElementById("jumlah").textContent=pesanan.length;
+document.getElementById("kosong").style.display=pesanan.length?"none":"block";
+document.getElementById("daftar").innerHTML=pesanan.map(p=>`
+<tr><td>${p.game}</td><td>${p.nominal}</td><td>${p.status}</td></tr>
+`).join("");
+
+function hapus(){
+ if(confirm("Hapus semua data demo?")){
+  localStorage.removeItem("topupin_orders");
+  location.reload();
+ }
+}
+</script>
+</body>
+</html>
