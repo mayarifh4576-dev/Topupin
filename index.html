@@ -125,8 +125,10 @@ footer{text-align:center;padding:25px;color:#77738d;font-size:12px}
 
 <footer>© 2026 TOPUPIN. All Rights Reserved.</footer>
 
+
 <script>
 const games=document.querySelectorAll(".game");
+
 games.forEach(game=>{
  game.addEventListener("click",()=>{
   games.forEach(g=>g.classList.remove("active"));
@@ -146,6 +148,19 @@ function order(){
   result.innerHTML="<p style='color:#fca5a5'>Masukkan ID pemain terlebih dahulu.</p>";
   return;
  }
+
+ const pesanan=JSON.parse(localStorage.getItem("topupin_orders")||"[]");
+
+ const data={
+  game:game,
+  nominal:nominal,
+  player:player,
+  payment:payment,
+  status:"Belum Dibayar (Simulasi)"
+ };
+
+ pesanan.push(data);
+ localStorage.setItem("topupin_orders",JSON.stringify(pesanan));
 
  result.innerHTML=`
  <div style="background:#211a39;padding:16px;border-radius:10px;margin-top:18px">
